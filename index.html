@@ -7,6 +7,16 @@
     <meta name="theme-color" content="#7456d8" />
     <title>SwarmChange URL変更のお知らせ</title>
     <link rel="stylesheet" href="./styles.css" />
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-QSHM5NBLQ0"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-QSHM5NBLQ0");
+    </script>
   </head>
   <body>
     <main class="page-shell">
@@ -23,10 +33,18 @@
 
         <section class="new-url-panel" aria-labelledby="new-url-heading">
           <p id="new-url-heading" class="section-label">新しいURL</p>
-          <a class="url-link" href="https://swarm.pandasan-factory.com">
+          <a
+            class="url-link"
+            href="https://swarm.pandasan-factory.com"
+            data-migration-link="url"
+          >
             swarm.pandasan-factory.com
           </a>
-          <a class="primary-button" href="https://swarm.pandasan-factory.com">
+          <a
+            class="primary-button"
+            href="https://swarm.pandasan-factory.com"
+            data-migration-link="button"
+          >
             <span>新しいSwarmChangeを開く</span>
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M7 17 17 7M9 7h8v8" />
@@ -68,5 +86,18 @@
         <p class="card-credit">@ayakana_p</p>
       </section>
     </main>
+
+    <script>
+      document.querySelectorAll("[data-migration-link]").forEach((link) => {
+        link.addEventListener("click", () => {
+          if (typeof window.gtag !== "function") return;
+
+          window.gtag("event", "migration_open_new_url", {
+            link_url: link.href,
+            link_variant: link.dataset.migrationLink,
+          });
+        });
+      });
+    </script>
   </body>
 </html>
