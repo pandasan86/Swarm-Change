@@ -214,6 +214,14 @@ h1 {
   text-align: center;
 }
 
+.card-credit {
+  margin: 0.55rem 0 0;
+  color: #8a8394;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  text-align: right;
+}
+
 @media (max-width: 520px) {
   .page-shell {
     place-items: start center;
@@ -257,5 +265,9 @@ h1 {
 
   .old-url-note {
     font-size: 0.78rem;
+  }
+
+  .card-credit {
+    font-size: 0.74rem;
   }
 }
